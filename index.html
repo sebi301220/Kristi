@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <meta name="theme-color" content="#1E88E5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Tap to Speak — Assistive PWA</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <h1 class="app-title">Tap to Speak</h1>
+    <div class="controls" aria-label="Accessibility controls">
+      <button id="toggleFullscreen" class="control">Full Screen</button>
+      <label class="control"><input type="checkbox" id="toggleBigText"> Big Text</label>
+      <label class="control"><input type="checkbox" id="toggleHighContrast"> High Contrast</label>
+      <label class="control">Voice: <select id="voiceSelect" aria-label="Select voice"></select></label>
+      <button id="settingsBtn" class="control">Caregiver</button>
+    </div>
+  </header>
+
+  <main class="tiles" role="main">
+    <!-- 6 primary tiles -->
+    <button class="tile" id="tile-hungry" data-phrase="I'm Hungry" style="--tile-color:#FF8C00" aria-label="Food (Hungry)">
+      <div class="icon" aria-hidden="true">
+        <!-- Bowl & spoon -->
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="15" y="70" width="90" height="25" rx="12" fill="white" />
+          <path d="M95 45 l10 10 -25 25 -10 -10 z" fill="white" />
+          <circle cx="88" cy="52" r="6" fill="white" />
+        </svg>
+      </div>
+      <div class="label"><span class="primary">Food</span><span class="secondary">(Hungry)</span></div>
+    </button>
+
+    <button class="tile" id="tile-thirsty" data-phrase="I'm Thirsty" style="--tile-color:#2196F3" aria-label="Water (Thirsty)">
+      <div class="icon" aria-hidden="true">
+        <!-- Water drop -->
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <path d="M60 15 C70 35 95 55 95 80 C95 98 80 110 60 110 C40 110 25 98 25 80 C25 55 50 35 60 15 Z" fill="white" />
+        </svg>
+      </div>
+      <div class="label"><span class="primary">Water</span><span class="secondary">(Thirsty)</span></div>
+    </button>
+
+    <button class="tile" id="tile-tired" data-phrase="I'm Tired" style="--tile-color:#6A1B9A" aria-label="Sleep (Tired)">
+      <div class="icon" aria-hidden="true">
+        <!-- Pillow & moon -->
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="55" width="80" height="40" rx="12" fill="white" />
+          <path d="M75 30 a25 25 0 1 0 25 25 a18 18 0 1 1 -25 -25" fill="white" />
+        </svg>
+      </div>
+      <div class="label"><span class="primary">Sleep</span><span class="secondary">(Tired)</span></div>
+    </button>
+
+    <button class="tile" id="tile-pug" data-phrase="I need you to bring me my boy Preston" style="--tile-color:#8D6E63" aria-label="Pug">
+      <div class="icon" aria-hidden="true">
+        <!-- Simple friendly pug face -->
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="40" fill="white" />
+          <circle cx="45" cy="55" r="6" fill="#8D6E63" />
+          <circle cx="75" cy="55" r="6" fill="#8D6E63" />
+          <path d="M50 80 q10 10 20 0" stroke="#8D6E63" stroke-width="6" fill="none" />
+          <path d="M60 60 q-10 -10 -20 0" stroke="#8D6E63" stroke-width="4" fill="none" />
+          <path d="M60 60 q10 -10 20 0" stroke="#8D6E63" stroke-width="4" fill="none" />
+        </svg>
+      </div>
+      <div class="label"><span class="primary">Pug</span><span class="secondary">(Preston)</span></div>
+    </button>
+
+    <button class="tile" id="tile-yes" data-phrase="Yes" style="--tile-color:#2E7D32" aria-label="Yes">
+      <div class="icon" aria-hidden="true">
+        <!-- Green check -->
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <path d="M25 65 l20 20 l50 -50" stroke="white" stroke-width="14" fill="none" />
+        </svg>
+      </div>
+      <div class="label"><span class="primary">Yes</span></div>
+    </button>
+
+    <button class="tile" id="tile-no" data-phrase="No" style="--tile-color:#C62828" aria-label="No">
+      <div class="icon" aria-hidden="true">
+        <!-- Red cross -->
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <path d="M30 30 L90 90 M90 30 L30 90" stroke="white" stroke-width="14" />
+        </svg>
+      </div>
+      <div class="label"><span class="primary">No</span></div>
+    </button>
+
+    <!-- Additional requested tiles -->
+    <button class="tile" id="tile-slurpee" data-phrase="I want a Slurpee. Blue Wackadoo" style="--tile-color:#00BCD4" aria-label="Slurpee">
+      <div class="icon" aria-hidden="true">
+        <!-- Slushie cup -->
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="45,30 75,30 85,95 35,95" fill="white" />
+          <rect x="58" y="15" width="4" height="20" fill="white" />
+        </svg>
+      </div>
+      <div class="label"><span class="primary">Slurpee</span><span class="secondary">Blue Wackadoo</span></div>
+    </button>
+
+    <button class="tile" id="tile-bathroom" data-phrase="Oops I Pooped" style="--tile-color:#795548" aria-label="Bathroom">
+      <div class="icon" aria-hidden="true">
+        <!-- Simple toilet icon -->
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="50" width="60" height="20" rx="6" fill="white" />
+          <rect x="50" y="70" width="20" height="25" fill="white" />
+          <rect x="40" y="30" width="40" height="15" rx="4" fill="white" />
+        </svg>
+      </div>
+      <div class="label"><span class="primary">Bathroom</span></div>
+    </button>
+
+    <button class="tile panic" id="tile-panic" data-phrase="I Need Help" style="--tile-color:#D0021B" aria-label="I Need Help Panic">
+      <div class="icon" aria-hidden="true">
+        <!-- Alarm icon -->
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="30" fill="white" />
+          <rect x="55" y="25" width="10" height="20" fill="#D0021B" />
+          <rect x="55" y="75" width="10" height="20" fill="#D0021B" />
+        </svg>
+      </div>
+      <div class="label"><span class="primary">I Need Help</span><span class="secondary">(Panic)</span></div>
+    </button>
+  </main>
+
+  <div id="outputBar" class="output" aria-live="polite" role="status">Ready</div>
+
+  <!-- Settings / Caregiver Modal -->
+  <div id="settingsModal" class="modal" aria-hidden="true" role="dialog" aria-label="Caregiver settings">
+    <div class="modal-content">
+      <h2>Caregiver Settings</h2>
+      <label>Caregiver phone number:<br/>
+        <input type="tel" id="caregiverPhone" placeholder="e.g., +1-555-123-4567" />
+      </label>
+      <div class="row">
+        <button id="saveSettings">Save</button>
+        <button id="testCall">Test Call</button>
+      </div>
+      <hr/>
+      <h3>Tap Log</h3>
+      <div class="row">
+        <button id="exportLog">Export CSV</button>
+        <button id="clearLog">Clear Log</button>
+      </div>
+      <p class="small">Caregiver mode logs each tap with time & phrase for tracking needs.</p>
+      <div class="row right">
+        <button id="closeSettings">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
